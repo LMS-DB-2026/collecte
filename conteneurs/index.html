@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Conteneurs S5 HK</title>
+<style>
+:root{--bg:#f2f2f2;--card:#fff;--ink:#1a1a1a;--mut:#666;--line:#d0d0d0;--btn:#2b2b2b;--btnink:#fff;--soft:#e6e6e6;--bad:#8a1c1c;--ok:#1f6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--ink:#eee;--mut:#999;--line:#3a3a3a;--btn:#e8e8e8;--btnink:#111;--soft:#2c2c2c;--bad:#e08a8a;--ok:#7fd29b}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+#top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+#top .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#top .t{font-weight:700}
+#top small{color:var(--mut)}
+.cts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ct{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 2px;font-size:20px;font-weight:700;cursor:pointer;line-height:1.1}
+.ct small{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.ct.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.ct.on small{color:var(--btnink);opacity:.8}
+main{padding:12px;max-width:640px;margin:0 auto;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h1{font-size:20px;margin:0 0 6px;line-height:1.25}
+.meta{color:var(--mut);font-size:14px;margin:2px 0}
+.meta b{color:var(--ink);font-weight:600}
+.qte{margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:15px}
+.qte b{font-size:26px;margin-left:6px}
+.fiche{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.03em;margin-bottom:4px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input[type=search],input[type=text],input[type=number],textarea{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit}
+textarea{font-size:16px;min-height:76px;resize:vertical}
+.seg{display:flex;gap:6px;margin:0 0 8px}
+.seg button{flex:1;appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--soft);border-color:var(--btn)}
+.btn{appearance:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font-size:18px;font-weight:700;padding:16px;border-radius:12px;width:100%;cursor:pointer;margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line);font-weight:600}
+.btn:disabled{opacity:.5}
+.msg{padding:10px 12px;border-radius:8px;background:var(--soft);margin:10px 0 0;font-size:14px}
+.msg.bad{border:1px solid var(--bad);color:var(--bad);background:transparent}
+.msg.ok{border:1px solid var(--ok);color:var(--ok);background:transparent}
+.list .it{display:block;width:100%;text-align:left;appearance:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.list .it b{display:inline-block;min-width:44px}
+.list .it span{color:var(--mut);font-size:13px;display:block}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--soft);margin-left:6px}
+.st.v{color:var(--ok)}
+h2{font-size:15px;margin:18px 2px 8px;color:var(--mut)}
+.center{text-align:center;padding:48px 20px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:4px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--btn);color:var(--btnink);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:616px;margin:0 auto}
+#toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 12px;font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="top" hidden>
+  <div class="r1"><span class="t">Conteneurs S5 HK</span><span><small id="who"></small> <button class="link" id="reload">Actualiser</button> <button class="link" id="out">Quitter</button></span></div>
+  <div class="cts" id="cts"></div>
+</div>
+<main id="main"></main>
+<div id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>
+const CFG={
+  clientId:'a0ba8770-be20-4447-b265-913498cfbe91',
+  tenant:'f49028b5-31be-4f3a-b5a1-97ea7b9c5c2f',
+  host:'https://lmsgrp-my.sharepoint.com',
+  site:'/personal/dblanchard_lms-group_net',
+  list:'Conteneurs S5 HK'
+};
+const CONT=['C01','C02','C03','C04'];
+const SCOPES=[CFG.host+'/AllSites.Write'];
+const GL="/_api/web/lists/getbytitle('"+CFG.list+"')";
+const pca=new msal.PublicClientApplication({
+  auth:{clientId:CFG.clientId,authority:'https://login.microsoftonline.com/'+CFG.tenant,redirectUri:location.origin+location.pathname},
+  cache:{cacheLocation:'localStorage'}
+});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').replace(/^0+(?=\d)/,'');
+
+let items=[],byId={},sel=localStorage.getItem('ctSel')||'',mode='fiche',q='',cur=null,editing=false,last=null,digest=null,digestAt=0,user='';
+
+async function token(){
+  const acc=pca.getAllAccounts()[0];
+  try{return (await pca.acquireTokenSilent({scopes:SCOPES,account:acc})).accessToken}
+  catch(e){await pca.acquireTokenRedirect({scopes:SCOPES,account:acc});throw e}
+}
+async function sp(path,opt){
+  opt=opt||{};
+  const t=await token();
+  const h=Object.assign({Authorization:'Bearer '+t,Accept:'application/json;odata=nometadata'},opt.headers||{});
+  const url=path.startsWith('http')?path:CFG.host+CFG.site+path;
+  const r=await fetch(url,{method:opt.method||'GET',headers:h,body:opt.body});
+  if(!r.ok){const tx=await r.text();throw new Error(r.status+' '+tx.slice(0,160))}
+  if(r.status===204)return null;
+  return (r.headers.get('content-type')||'').includes('json')?r.json():r.text();
+}
+function show(h){ $('main').innerHTML=h; }
+function center(h){ $('top').hidden=true; show('<div class="center">'+h+'</div>'); }
+
+async function start(){
+  try{
+    const res=await pca.handleRedirectPromise();
+    if(res&&res.account)pca.setActiveAccount(res.account);
+  }catch(e){ center('<p>Connexion impossible.</p><p class="meta">'+esc(e.message||e)+'</p><button class="btn" onclick="login()">Réessayer</button>'); return; }
+  const acc=pca.getAllAccounts()[0];
+  if(!acc){ center('<h1>Conteneurs S5 HK</h1><p>Connectez-vous avec votre compte professionnel.</p><button class="btn" onclick="login()">Se connecter</button>'); return; }
+  user=acc.name||acc.username||'';
+  await load();
+}
+function login(){ pca.loginRedirect({scopes:SCOPES}); }
+
+async function load(){
+  center('<p>Chargement...</p>');
+  try{
+    let url=GL+"/items?$select=Id,Title,Ligne,Designation,Marque,Modele,RefFabricant,Rayon,Position,QteInventoriee,Conteneur,Statut,QteConstatee,Commentaire&$orderby=Id&$top=5000";
+    const all=[];
+    while(url){ const r=await sp(url); all.push(...r.value); url=r['odata.nextLink']||null; }
+    items=all; byId={}; all.forEach(i=>{byId[i.Id]=i; i._k=(i.Title||'').split(/[,;\s]+/).filter(Boolean).map(norm); i._t=((i.Designation||'')+' '+(i.Marque||'')+' '+(i.Modele||'')+' '+(i.RefFabricant||'')).toLowerCase();});
+  }catch(e){ center('<p>Chargement impossible.</p><p class="meta">'+esc(e.message)+'</p><button class="btn" onclick="load()">Réessayer</button>'); return; }
+  $('top').hidden=false; $('who').textContent=user.split(' ')[0]||'';
+  cur=null; q=''; render();
+}
+
+function counts(){
+  const c={}; CONT.forEach(k=>c[k]={a:0,v:0});
+  items.forEach(i=>{ if(c[i.Conteneur]){ c[i.Conteneur].a++; if(i.Statut)c[i.Conteneur].v++; } });
+  return c;
+}
+function renderCts(){
+  const c=counts();
+  $('cts').innerHTML=CONT.map(k=>'<button class="ct'+(sel===k?' on':'')+'" data-c="'+k+'">'+k+'<small>'+c[k].v+' / '+c[k].a+'</small></button>').join('');
+  $('cts').querySelectorAll('.ct').forEach(b=>b.onclick=()=>{sel=b.dataset.c;localStorage.setItem('ctSel',sel);cur=null;q='';render();});
+}
+function pend(){ return items.filter(i=>i.Conteneur===sel&&!i.Statut); }
+
+function render(){
+  renderCts();
+  if(!sel){ show('<div class="center"><h1>Choisir le conteneur</h1><p class="meta">Touchez C01, C02, C03 ou C04 en haut.</p></div>'); return; }
+  if(cur){ renderCard(); return; }
+  let h='<div class="seg"><button data-m="fiche" class="'+(mode==='fiche'?'on':'')+'">N° de fiche</button><button data-m="text" class="'+(mode==='text'?'on':'')+'">Texte</button></div>';
+  h+='<input type="search" id="q" autocomplete="off" autocapitalize="off" enterkeyhint="search" '+(mode==='fiche'?'inputmode="numeric" pattern="[0-9]*" placeholder="N° de fiche"':'placeholder="Désignation, marque, référence"')+' value="'+esc(q)+'">';
+  h+='<div id="res"></div>';
+  show(h);
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;q='';render();});
+  const inp=$('q'); inp.oninput=()=>{q=inp.value;results();}; inp.focus();
+  results();
+}
+function row(i){
+  const st=i.Statut?'<span class="st v">'+(i.Conteneur||'')+' '+esc(i.Statut)+'</span>':(i.Conteneur?'<span class="st">'+i.Conteneur+' à valider</span>':'');
+  return '<button class="it" data-id="'+i.Id+'"><b>'+esc(i.Title||'-')+'</b> '+esc(i.Designation)+st+'<span>'+esc([i.Marque,i.Modele,i.RefFabricant].filter(Boolean).join(' / '))+' - Qté '+i.QteInventoriee+'</span></button>';
+}
+function results(){
+  const box=$('res'); let list=[],head='';
+  const s=q.trim();
+  if(!s){
+    const p=pend();
+    if(p.length){ head='<h2>À valider dans '+sel+' ('+p.length+')</h2>'; list=p.slice(0,40); if(p.length>40)head+='<p class="meta">40 premières fiches affichées</p>'; }
+    else head='<p class="meta" style="margin-top:14px">Saisissez un n° de fiche.</p>';
+  } else if(mode==='fiche'){
+    const k=norm(s.replace(/\D/g,''));
+    list=k?items.filter(i=>i._k.includes(k)):[];
+    if(!list.length&&k) head='<div class="msg bad">Aucune fiche '+esc(k)+'. Essayez le mode Texte.</div>';
+  } else {
+    const w=s.toLowerCase().split(/\s+/).filter(Boolean);
+    list=items.filter(i=>w.every(x=>i._t.includes(x))).slice(0,40);
+    if(!list.length) head='<div class="msg bad">Aucun résultat.</div>';
+  }
+  box.innerHTML=head+'<div class="list">'+list.map(row).join('')+'</div>';
+  box.querySelectorAll('.it').forEach(b=>b.onclick=()=>{cur=byId[b.dataset.id];editing=false;render();});
+}
+let autoTimer=null;
+document.addEventListener('input',e=>{
+  if(e.target&&e.target.id==='q'&&mode==='fiche'){
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(()=>{
+      const k=norm((e.target.value||'').replace(/\D/g,'')); if(!k)return;
+      const ex=items.filter(i=>i._k.includes(k));
+      const longer=items.some(i=>i._k.some(x=>x!==k&&x.startsWith(k)));
+      if(ex.length===1&&!longer){ cur=ex[0]; editing=false; render(); }
+    },700);
+  }
+});
+
+function renderCard(){
+  const i=cur;
+  const other=i.Conteneur&&i.Conteneur!==sel&&i.Statut;
+  let h='<div class="card"><div class="fiche">FICHE '+esc(i.Title||'(sans n° de fiche, ligne '+i.Ligne+')')+'</div>';
+  h+='<h1>'+esc(i.Designation)+'</h1>';
+  const m=[i.Marque,i.Modele].filter(Boolean).join(' ');
+  if(m)h+='<div class="meta"><b>'+esc(m)+'</b></div>';
+  if(i.RefFabricant)h+='<div class="meta">Réf. '+esc(i.RefFabricant)+'</div>';
+  h+='<div class="meta">'+esc([i.Rayon,i.Position].filter(Boolean).join(' - '))+'</div>';
+  h+='<div class="qte">Quantité à transférer<b>'+i.QteInventoriee+'</b></div>';
+  if(i.Statut) h+='<div class="msg '+(other?'bad':'ok')+'">'+(other?'Déjà placée en '+i.Conteneur+' ('+esc(i.Statut)+'). Valider ici la déplacera en '+sel+'.':'Déjà '+esc(i.Statut).toLowerCase()+' en '+i.Conteneur+'.')+'</div>';
+  h+='</div>';
+  if(!editing){
+    h+='<button class="btn" id="bOk">Valider pour '+sel+'</button>';
+    h+='<button class="btn alt" id="bEd">Modifier (quantité, commentaire)</button>';
+  } else {
+    h+='<div class="card"><label>Quantité réellement placée dans '+sel+'</label><input type="number" id="eq" inputmode="numeric" min="0" value="'+(i.QteConstatee!=null&&i.Statut?i.QteConstatee:i.QteInventoriee)+'">';
+    h+='<label>Commentaire</label><textarea id="ec" placeholder="Ex. 2 pièces cassées, reste au magasin">'+'</textarea></div>';
+    h+='<button class="btn" id="bSv">Enregistrer la modification</button>';
+  }
+  h+='<button class="btn alt" id="bBack">Retour</button><div id="err"></div>';
+  show(h);
+  window.scrollTo(0,0);
+  if($('bOk'))$('bOk').onclick=()=>save('Validé');
+  if($('bEd'))$('bEd').onclick=()=>{editing=true;renderCard();};
+  if($('bSv'))$('bSv').onclick=()=>save('Modifié');
+  $('bBack').onclick=()=>{cur=null;editing=false;q='';render();};
+}
+
+async function digestNow(){
+  if(digest&&Date.now()-digestAt<20*60*1000)return digest;
+  const t=await token();
+  const r=await fetch(CFG.host+CFG.site+'/_api/contextinfo',{method:'POST',headers:{Authorization:'Bearer '+t,Accept:'application/json;odata=nometadata'}});
+  const j=await r.json(); digest=j.FormDigestValue; digestAt=Date.now(); return digest;
+}
+async function patch(id,fields){
+  const dg=await digestNow();
+  await sp(GL+"/items("+id+")",{method:'POST',headers:{'Content-Type':'application/json;odata=nometadata','X-HTTP-Method':'MERGE','IF-MATCH':'*','X-RequestDigest':dg},body:JSON.stringify(fields)});
+}
+function stamp(){ const d=new Date(),p=n=>String(n).padStart(2,'0'); return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+
+async function save(statut){
+  const i=cur; const btns=document.querySelectorAll('.btn'); btns.forEach(b=>b.disabled=true);
+  const prev={Conteneur:i.Conteneur||null,Statut:i.Statut||null,QteConstatee:i.QteConstatee==null?null:i.QteConstatee,Commentaire:i.Commentaire||null};
+  let f={Conteneur:sel,Statut:statut,Utilisateur:user,DateMaj:stamp()};
+  if(statut==='Validé'){ f.QteConstatee=i.QteInventoriee; f.Commentaire=''; }
+  else {
+    const qc=$('eq').value===''?i.QteInventoriee:Number($('eq').value); const cm=($('ec').value||'').trim();
+    if(qc===i.QteInventoriee&&!cm){ $('err').innerHTML='<div class="msg bad">Indiquez une quantité différente ou un commentaire.</div>'; btns.forEach(b=>b.disabled=false); return; }
+    f.QteConstatee=qc;
+    f.Commentaire='Conteneur '+sel+' : quantité transférée '+qc+(qc!==i.QteInventoriee?' (inventaire '+i.QteInventoriee+')':'')+(cm?'. '+cm:'')+' ('+stamp()+')';
+  }
+  try{
+    await patch(i.Id,f);
+    Object.assign(i,f); last={id:i.Id,prev,label:'Fiche '+(i.Title||('ligne '+i.Ligne))};
+    cur=null;editing=false;q='';render();
+    toast(last.label+' : '+statut.toLowerCase()+' en '+sel,true);
+  }catch(e){ $('err').innerHTML='<div class="msg bad">Enregistrement impossible : '+esc(e.message)+'</div>'; btns.forEach(b=>b.disabled=false); }
+}
+let tt=null;
+function toast(msg,undo){
+  const t=$('toast'); t.hidden=false; t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button id="un">Annuler</button>':'');
+  if(undo)$('un').onclick=async()=>{
+    if(!last)return; const l=last; last=null; t.hidden=true;
+    try{ await patch(l.id,{Conteneur:l.prev.Conteneur,Statut:l.prev.Statut,QteConstatee:l.prev.QteConstatee,Commentaire:l.prev.Commentaire||''}); Object.assign(byId[l.id],l.prev); render(); toast(l.label+' : annulé',false); }catch(e){ toast('Annulation impossible',false); }
+  };
+  clearTimeout(tt); tt=setTimeout(()=>{t.hidden=true;},7000);
+}
+$('reload').onclick=load;
+$('out').onclick=()=>pca.logoutRedirect({account:pca.getAllAccounts()[0],postLogoutRedirectUri:location.origin+location.pathname});
+start();
+</script>
+</body>
+</html>
