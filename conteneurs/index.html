@@ -184,9 +184,11 @@ document.addEventListener('input',e=>{
   }
 });
 
+let tgt=null,tcur=null;
 function renderCard(){
   const i=cur;
-  const other=i.Conteneur&&i.Conteneur!==sel&&i.Statut;
+  if(tcur!==i){ tcur=i; tgt=sel; }
+  const other=i.Conteneur&&i.Conteneur!==tgt&&i.Statut;
   let h='<div class="card"><div class="fiche">FICHE '+esc(i.Title||'(sans n° de fiche, ligne '+i.Ligne+')')+'</div>';
   h+='<h1>'+esc(i.Designation)+'</h1>';
   const m=[i.Marque,i.Modele].filter(Boolean).join(' ');
@@ -194,19 +196,22 @@ function renderCard(){
   if(i.RefFabricant)h+='<div class="meta">Réf. '+esc(i.RefFabricant)+'</div>';
   h+='<div class="meta">'+esc([i.Rayon,i.Position].filter(Boolean).join(' - '))+'</div>';
   h+='<div class="qte">Quantité à transférer<b>'+i.QteInventoriee+'</b></div>';
-  if(i.Statut) h+='<div class="msg '+(other?'bad':'ok')+'">'+(other?'Déjà placée en '+i.Conteneur+' ('+esc(i.Statut)+'). Valider ici la déplacera en '+sel+'.':'Déjà '+esc(i.Statut).toLowerCase()+' en '+i.Conteneur+'.')+'</div>';
+  if(i.Conteneur&&!i.Statut) h+='<div class="msg ok">Pré-affectée en '+i.Conteneur+', à valider. Vérifiez le conteneur ci-dessous : il sera mis à jour s\'il a changé.</div>';
+  h+='<div class="meta" style="margin-top:12px">Conteneur</div><div class="cts" id="tg">'+CONT.map(k=>'<button class="ct'+(tgt===k?' on':'')+'" data-t="'+k+'">'+k+'</button>').join('')+'</div>';
+  if(i.Statut) h+='<div class="msg '+(other?'bad':'ok')+'">'+(other?'Déjà placée en '+i.Conteneur+' ('+esc(i.Statut)+'). Valider ici la déplacera en '+tgt+'.':'Déjà '+esc(i.Statut).toLowerCase()+' en '+i.Conteneur+'.')+'</div>';
   h+='</div>';
   if(!editing){
-    h+='<button class="btn" id="bOk">Valider pour '+sel+'</button>';
+    h+='<button class="btn" id="bOk">Valider pour '+tgt+'</button>';
     h+='<button class="btn alt" id="bEd">Modifier (quantité, commentaire)</button>';
   } else {
-    h+='<div class="card"><label>Quantité réellement placée dans '+sel+'</label><input type="number" id="eq" inputmode="numeric" min="0" value="'+(i.QteConstatee!=null&&i.Statut?i.QteConstatee:i.QteInventoriee)+'">';
+    h+='<div class="card"><label>Quantité réellement placée dans '+tgt+'</label><input type="number" id="eq" inputmode="numeric" min="0" value="'+(i.QteConstatee!=null&&i.Statut?i.QteConstatee:i.QteInventoriee)+'">';
     h+='<label>Commentaire</label><textarea id="ec" placeholder="Ex. 2 pièces cassées, reste au magasin">'+'</textarea></div>';
     h+='<button class="btn" id="bSv">Enregistrer la modification</button>';
   }
   h+='<button class="btn alt" id="bBack">Retour</button><div id="err"></div>';
   show(h);
   window.scrollTo(0,0);
+  document.querySelectorAll('#tg .ct').forEach(b=>b.onclick=()=>{tgt=b.dataset.t;renderCard();});
   if($('bOk'))$('bOk').onclick=()=>save('Validé');
   if($('bEd'))$('bEd').onclick=()=>{editing=true;renderCard();};
   if($('bSv'))$('bSv').onclick=()=>save('Modifié');
@@ -228,19 +233,20 @@ function stamp(){ const d=new Date(),p=n=>String(n).padStart(2,'0'); return p(d.
 async function save(statut){
   const i=cur; const btns=document.querySelectorAll('.btn'); btns.forEach(b=>b.disabled=true);
   const prev={Conteneur:i.Conteneur||null,Statut:i.Statut||null,QteConstatee:i.QteConstatee==null?null:i.QteConstatee,Commentaire:i.Commentaire||null};
-  let f={Conteneur:sel,Statut:statut,Utilisateur:user,DateMaj:stamp()};
-  if(statut==='Validé'){ f.QteConstatee=i.QteInventoriee; f.Commentaire=''; }
+  const chg=(prev.Conteneur&&!prev.Statut&&prev.Conteneur!==tgt)?' (affectation initiale '+prev.Conteneur+')':'';
+  let f={Conteneur:tgt,Statut:statut,Utilisateur:user,DateMaj:stamp()};
+  if(statut==='Validé'){ f.QteConstatee=i.QteInventoriee; f.Commentaire=chg?('Conteneur '+tgt+chg+' ('+stamp()+')'):''; }
   else {
     const qc=$('eq').value===''?i.QteInventoriee:Number($('eq').value); const cm=($('ec').value||'').trim();
     if(qc===i.QteInventoriee&&!cm){ $('err').innerHTML='<div class="msg bad">Indiquez une quantité différente ou un commentaire.</div>'; btns.forEach(b=>b.disabled=false); return; }
     f.QteConstatee=qc;
-    f.Commentaire='Conteneur '+sel+' : quantité transférée '+qc+(qc!==i.QteInventoriee?' (inventaire '+i.QteInventoriee+')':'')+(cm?'. '+cm:'')+' ('+stamp()+')';
+    f.Commentaire='Conteneur '+tgt+chg+' : quantité transférée '+qc+(qc!==i.QteInventoriee?' (inventaire '+i.QteInventoriee+')':'')+(cm?'. '+cm:'')+' ('+stamp()+')';
   }
   try{
     await patch(i.Id,f);
     Object.assign(i,f); last={id:i.Id,prev,label:'Fiche '+(i.Title||('ligne '+i.Ligne))};
     cur=null;editing=false;q='';render();
-    toast(last.label+' : '+statut.toLowerCase()+' en '+sel,true);
+    toast(last.label+' : '+statut.toLowerCase()+' en '+tgt,true);
   }catch(e){ $('err').innerHTML='<div class="msg bad">Enregistrement impossible : '+esc(e.message)+'</div>'; btns.forEach(b=>b.disabled=false); }
 }
 let tt=null;
