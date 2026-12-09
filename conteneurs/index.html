@@ -115,10 +115,10 @@ function login(){ pca.loginRedirect({scopes:SCOPES}); }
 async function load(){
   center('<p>Chargement...</p>');
   try{
-    let url=GL+"/items?$select=Id,Title,Ligne,Designation,Marque,Modele,RefFabricant,Rayon,Position,QteInventoriee,Conteneur,Statut,QteConstatee,Commentaire&$orderby=Id&$top=5000";
+    let url=GL+"/items?$select=Id,Title,Ligne,Designation,Marque,Modele,RefFabricant,Rayon,Position,QteInventoriee,Conteneur,Statut,QteConstatee,Commentaire,Localisation&$orderby=Id&$top=5000";
     const all=[];
     while(url){ const r=await sp(url); all.push(...r.value); url=r['odata.nextLink']||null; }
-    items=all; byId={}; all.forEach(i=>{byId[i.Id]=i; i._k=(i.Title||'').split(/[,;\s]+/).filter(Boolean).map(norm); i._t=((i.Designation||'')+' '+(i.Marque||'')+' '+(i.Modele||'')+' '+(i.RefFabricant||'')).toLowerCase();});
+    items=all.filter(i=>i.Localisation!=='Yard HK'); byId={}; items.forEach(i=>{byId[i.Id]=i; i._k=(i.Title||'').split(/[,;\s]+/).filter(Boolean).map(norm); i._t=((i.Designation||'')+' '+(i.Marque||'')+' '+(i.Modele||'')+' '+(i.RefFabricant||'')).toLowerCase();});
   }catch(e){ center('<p>Chargement impossible.</p><p class="meta">'+esc(e.message)+'</p><button class="btn" onclick="load()">Réessayer</button>'); return; }
   $('top').hidden=false; $('who').textContent=user.split(' ')[0]||'';
   cur=null; q=''; render();
